@@ -11,8 +11,13 @@ These classes regulate the execution of actions.
 * **ActionCycler**: Takes an `ActionQueue` and adds a repeating set of actions, with an optional delay (in seconds) between each action.
 
 ## Actions
-All actions must extends from the `AbstractAction` base class.
-Implementations should override `doExecution()` to perform the desired task. When execution is complete, an action must call 'finish()' in order to notify the manager to begin the next action. Optionally, the `timeout` property can be set to force the action to end in a given number of seconds. Implementations can also override `cleanup()`, which will be called when the action is complete to reset state (for reusability) and release held resources.
+All actions must extend from the `AbstractAction` base class.
+
+Implementations should override `doExecution()` to perform the desired task. When execution is complete, an action must call 'finish()' in order to notify the manager to begin the next action. Optionally, the `timeout` property can be set to force the action to end in a given number of seconds. <br>
+
+Implementations can also override `cleanup()`, which will be called when the action is complete to reset state (for reusability) and release held resources.
+
+* **SequenceAction**: executes a sequence of other actions before finishing. The underlying implementation uses an `ActionSequencer`. Actions can be added to using `addSubAction()` or `addSubActions()`. These actions will be executed in the order that they are added every time the `SequenceAction` is executed. Actions added using `addOneTimeAction()` will be run afterwards, and will be removed when the `SequenceAction` is complete.
 
 ## Action Listeners
 A class that implements the `ActionCompletionDelegate` protocol can be notified when an action completes by adding it to the action with `addCompletionDelegate()`. Whether or not the action succeeded can be determined by the action's `state` property, which will either be `ActionState.COMPLETED` or `ActionState.TIMED_OUT`.
