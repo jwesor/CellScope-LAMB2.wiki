@@ -11,7 +11,8 @@ These classes regulate the execution of actions.
 * **ActionCycler**: Takes an `ActionQueue` and adds a repeating set of actions, with an optional delay (in seconds) between each action.
 
 ## Actions
-All actions must extends from the `AbstractAction` base class. Implementations should override `doExecution()` to perform the desired task. When execution is complete, an action must call 'finish()' in order to notify the manager to begin the next action. Optionally, the `timeout` property can be set to force the action to end in a given number of seconds. Implementations can also override `cleanup()`, which will be called when the action is complete to reset state (for reusability) and release held resources.
+All actions must extends from the `AbstractAction` base class.
+Implementations should override `doExecution()` to perform the desired task. When execution is complete, an action must call 'finish()' in order to notify the manager to begin the next action. Optionally, the `timeout` property can be set to force the action to end in a given number of seconds. Implementations can also override `cleanup()`, which will be called when the action is complete to reset state (for reusability) and release held resources.
 
 ## Action Listeners
 A class that implements the `ActionCompletionDelegate` protocol can be notified when an action completes by adding it to the action with `addCompletionDelegate()`. Whether or not the action succeeded can be determined by the action's `state` property, which will either be `ActionState.COMPLETED` or `ActionState.TIMED_OUT`.
