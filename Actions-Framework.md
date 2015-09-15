@@ -19,5 +19,11 @@ Implementations can also override `cleanup()`, which will be called when the act
 
 * **SequenceAction**: executes a sequence of other actions before finishing. The underlying implementation uses an `ActionSequencer`. Actions can be added to using `addSubAction()` or `addSubActions()`. These actions will be executed in the order that they are added every time the `SequenceAction` is executed. Actions added using `addOneTimeAction()` will be run afterwards, and will be removed when the `SequenceAction` is complete.
 
+* **HangAction**: never calls `finish()`, meaning that it will cause all action execution to stop at a `HangAction` unless a timeout is set. Using a timeout allows this action to be used as a pause.
+
+* **DeviceAction**: sends data to the Bluetooth device that is connected through a `DeviceConnector`, and finishes when the device sends a response acknowledging the data. If the `DeviceConnector` is not connectd to a device, then the `DeviceAction` will immediately finish.
+
+* **ImageProcessorAction**: if initialized with an `AsyncImageProcessor`, it will wait for the processor to finish processing a frame, then finishes. If the processor was initially not enabled, the action will automatically enable and disable the processor. If initialized with a list of `ImageProcessors`, the processors will be wrapped in an `AsyncImageMultiProcessor`, add it to a `CameraSession`, wait until a frame is processed, then remove it from the `CameraSession`. Note that since all image processors used are asynchronous, the changes made to the frame will not be propagated to other `ImageProcessorAction`s.
+
 ## Action Listeners
 A class that implements the `ActionCompletionDelegate` protocol can be notified when an action completes by adding it to the action with `addCompletionDelegate()`. Whether or not the action succeeded can be determined by the action's `state` property, which will either be `ActionState.COMPLETED` or `ActionState.TIMED_OUT`.
