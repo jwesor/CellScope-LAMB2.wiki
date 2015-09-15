@@ -17,7 +17,7 @@ Implementations should override `doExecution()` to perform the desired task. Whe
 
 Implementations can also override `cleanup()`, which will be called when the action is complete to reset state (for reusability) and release held resources.
 
-* **SequenceAction**: executes a sequence of other actions before finishing. The underlying implementation uses an `ActionSequencer`. Actions can be added to using `addSubAction()` or `addSubActions()`. These actions will be executed in the order that they are added every time the `SequenceAction` is executed. Actions added using `addOneTimeAction()` will be run afterwards, and will be removed when the `SequenceAction` is complete.
+* **SequenceAction**: executes a sequence of other actions before finishing. The underlying implementation uses an `ActionSequencer`. Actions can be added to using `addSubAction()` or `addSubActions()`. These actions will be executed in the order that they are added every time the `SequenceAction` is executed. Actions added using `addOneTimeAction()` will be run afterwards, and will be removed when the `SequenceAction` is complete. Suggested usage: use `SequenceAction` to encapsulate complex operations that require multiple actions in a single reusable action.
 
 * **HangAction**: never calls `finish()`, meaning that it will cause all action execution to stop at a `HangAction` unless a timeout is set. Using a timeout allows this action to be used as a pause.
 
