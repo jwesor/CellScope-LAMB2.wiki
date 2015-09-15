@@ -21,7 +21,7 @@ Implementations can also override `cleanup()`, which will be called when the act
 
 * **HangAction**: never calls `finish()`, meaning that it will cause all action execution to stop at a `HangAction` unless a timeout is set. Using a timeout allows this action to be used as a pause.
 
-* **DeviceAction**: sends data to the Bluetooth device that is connected through a `DeviceConnector`, and finishes when the device sends a response acknowledging the data. If the `DeviceConnector` is not connectd to a device, then the `DeviceAction` will immediately finish.
+* **DeviceAction**: sends data to the Bluetooth device that is connected through a `DeviceConnector`, and finishes when the device sends a response acknowledging the data. If the `DeviceConnector` is not connectd to a device, then the `DeviceAction` will immediately finish. For more information consult the [Device Connection](https://github.com/jwesor/CellScope-LAMB2/wiki/Device-Connection) documentation.
 
 * **ImageProcessorAction**: if initialized with an `AsyncImageProcessor`, it will wait for the processor to finish processing a frame, then finishes. If the processor was initially not enabled, the action will automatically enable and disable the processor. If initialized with a list of `ImageProcessors`, the processors will be wrapped in an `AsyncImageMultiProcessor`, add it to a `CameraSession`, wait until a frame is processed, then remove it from the `CameraSession`. Note that since all image processors used are asynchronous, the changes made to the frame will not be propagated to other instances of `ImageProcessorAction`. For more information consult the [ImageProcessor Framework](https://github.com/jwesor/CellScope-LAMB2/wiki/ImageProcessor-Framework) documentation.
 
