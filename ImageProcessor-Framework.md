@@ -5,3 +5,5 @@ An `ImageProcessor` represents an abstract, modular unit that can be attached to
 `processImage()` and `updateDisplayOverlay()` are called by the `CameraSession` and receive a `cv::Mat` that is the current frame from the camera. A class that inherits from `ImageProcessor` should implement these methods. `processImage()` is intended for image processing operations, and `updateDisplayOverlay()` for drawing visual elements in the frame.
 
 Each `ImageProcessor` is not isolated. Any changes to the camera frame that an `ImageProcessor` makes in `processImage()` or `updateDisplayOverlay()` will be passed on to the `ImageProcessor`s that follow it.
+
+### Region of Interest
