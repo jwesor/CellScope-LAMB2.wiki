@@ -1,0 +1,1 @@
+A `SequenceAction` takes a sequence of other actions and runs them in order as a single action. This allows us to bundle complex series of actions together as a single, reusable unit.
