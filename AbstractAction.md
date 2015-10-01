@@ -35,5 +35,6 @@ Here is sample action that sends data to a connected Bluetooth device and waits 
                 // We never heard back from the device and timed out after 3 seconds.
                 print("Device failed to acknowledge data sent!")
             }
+            super.cleanup()
         }
     }
