@@ -1,1 +1,3 @@
 A `SequenceAction` takes a sequence of other actions and runs them in order as a single action. This allows us to bundle complex series of actions together as a single, reusable unit.
+
+Actions can be added to a `SequenceAction` by passing them into `addSubAction`. These actions will be run in the order in the same order that they are added. The sequence will be preserved after execution, so the `SequenceAction` is reusable.
