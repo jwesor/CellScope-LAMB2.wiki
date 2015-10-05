@@ -3,10 +3,12 @@
 Here is the sample usage:
     let grayscaleImgProc= IPGrayscale()
     let edgeDetectImgProc = IPEdgeDetect()
-    let action = ImageProcessorAction([grayscaleImgProc, edgeDetectImgProc], standby: 1, camera: camera)
+    let action = ImageProcessorAction([grayscaleImgProc, edgeDetectImgProc], standby: 1, camera: cameraSession)
     queue.addAction(action)
 
-Creating an `ImageProcessorAction` in this manner will automatically wrap `grayScaleImgProc` and `edgedetectImgProc` in an `AsyncImageMultiProcessor`. On execution, it will automatically be added to the `CameraSession` given by `camera`, wait for `standby` frames, then asychronously run the grayscale and edge detection operations. When they are complete, the image processor will be disabled and removed from the `CameraSession` before the action finishes.
+Creating an `ImageProcessorAction` in this manner will automatically wrap `grayScaleImgProc` and `edgedetectImgProc` in an `AsyncImageMultiProcessor`. The action will also handle attaching and detaching from the camera, so manually calling `camera.addImageProcessor()` is not necessary.
+
+On execution, the action will automatically be added to the `CameraSession`, wait for `standby` frames, then asychronously run the grayscale and edge detection operations. When they are complete, the image processor will be disabled and removed from the `CameraSession` before the action finishes.
 
 The underlying `AsyngImageProcessor` can be accessed with the `proc` field. If we wish the `ImageProcessorAction` to handle more than one frame before finishing, we can set `proc.framesToProcess` to the desired number of frames.
 
