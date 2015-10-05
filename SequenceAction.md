@@ -42,11 +42,11 @@ Here is a sample dynamic `SequenceAction` that checks how in-focus the current i
             edgeDetectAction1 = ImgEdgeDetectAction(camera: camera)
             edgeDetectAction2 = ImgEdgeDetectAction(camera: camera)
             super.init([edgeDetectAction1, enableMotorAction, moveMotorAction, edgeDetectAction2])
-            edgeDetectAction2.addCompletionDelegate(self)
+            edgeDetectAction2.addCompletionDelegate(self)  // Listen when edgeDetectAction2 finishes executing
         }
 
         func onActionCompleted(action: AbstractAction) {   // Required by ActionCompletionDelegate
-            if action == edgeDetectAction2 {
+            if action == edgeDetectAction2 {  // Responsive behavior when edgeDetectAction2 finishes
                 if edgeDetectAction1.score > edgeDetectAction2 {
                     self.addOneTimeAction(moveMotorBackAction)
                 }
