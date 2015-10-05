@@ -1,6 +1,7 @@
 `ImageProcessorAction` executes the operations provided by an `ImageProcessor` asynchronously. 
 
 Here is the sample usage:
+
     let grayscaleImgProc= IPGrayscale()
     let edgeDetectImgProc = IPEdgeDetect()
     let action = ImageProcessorAction([grayscaleImgProc, edgeDetectImgProc], standby: 1, camera: cameraSession)
