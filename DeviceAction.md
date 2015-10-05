@@ -1,6 +1,7 @@
 `DeviceAction` handles communication with a Bluetooth device through a `DeviceConnector`.
 
 Here is the sample usage:
+
     let action = DeviceAction(device, data:[0x28, 0x0, 0x0])
     queue.addAction(action)
 
