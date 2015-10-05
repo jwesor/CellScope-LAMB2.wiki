@@ -1,4 +1,4 @@
-# ImageProcessor Framework
+# Image Processor Framework
 
 An `ImageProcessor` represents an abstract, modular unit that can be attached to a `CameraSession`, which will allow it to run operations on the video frames coming from the camera. The default implementation of `ImageProcessor` does nothing and should be extended.
 
