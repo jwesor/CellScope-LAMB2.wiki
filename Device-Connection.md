@@ -1,4 +1,3 @@
-# Device Connection
 `DeviceConnector` provides functions for scanning for, connecting to, and communicating with nearby CellScopes.
 
 `scanForPeripherals()` searches for nearby Bluetooth devices, and `connectToPeripheral()` connects to the specified device.
