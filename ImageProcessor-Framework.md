@@ -11,3 +11,6 @@ The `enabled` property can be set to false to make disable the `ImageProcessor` 
 
 #### Region of Interest
 If the `roi` property is set to true, `processImage()` and `updateDisplayOverlay()` will receive a subset of the full camera frame. The location and dimensions of the subset can be set by the properties `roiX`, `roiY`, `roiWidth`, `roiHeight`.
+
+### AsyncImageProcessor
+Computation-heavy image processing operations, when done on the camera thread, will cause the framerate to drop. `AsyncImageProcessor` runs `processImage()` asynchronously. Instead of processing every single frame, it will only grab a frame from the camera whenever it finishes processing an older frame. (`updateDisplayOverlay()`, which is intended for fast UI updates, is asynchronous.) Unlike a regular `ImageProcessor`, `AsyncImageProcessor` is isolated and the operations done on the image will not be passed to other processors.
