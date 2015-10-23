@@ -19,8 +19,7 @@ Here is a sample `SequenceAction` that enables the z-motor, takes a series of st
         }
     }
 
-For convenience, `super.init([action1, action2, ...])` will automatically call `addSubAction()` on each action passed in, in order. Note that it is not necessary to overwrite `doExecution()`, as the necessary behavior is already handled by the base `SequenceAction` implementation.
-
+For convenience, `super.init([action1, action2, ...])` will automatically call `addSubAction()` on each action passed in, in order.
 
 We can make a dynamic `SequenceAction` that changes the actions it executes based on the results of previous actions. Actions added to the sequence using `addOneTimeAction()` will execute after all actions added by `addSubAction()`, and will be discarded after a single execution. We can set the `SequenceAction` to listen for one of its sub-actions to complete, then decide whether to add additional one-time actions based on the result.
 
@@ -42,7 +41,6 @@ Here is a sample dynamic `SequenceAction` that checks how in-focus the current i
             edgeDetectAction1 = ImgEdgeDetectAction(camera: camera)
             edgeDetectAction2 = ImgEdgeDetectAction(camera: camera)
             super.init([edgeDetectAction1, enableMotorAction, moveMotorAction, edgeDetectAction2])
-            edgeDetectAction2.addCompletionDelegate(self)  // Listen when edgeDetectAction2 finishes executing
         }
 
         func onActionCompleted(action: AbstractAction) {   // Required by ActionCompletionDelegate
