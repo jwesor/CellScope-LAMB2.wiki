@@ -25,7 +25,7 @@ We can make a dynamic `SequenceAction` that changes the actions it executes base
 
 Here is a sample dynamic `SequenceAction` that checks how in-focus the current image is, moves to a second position and checks the focus there, then either stays put or moves back to the first position depending on which is more in focus.
 
-    class PickFocusAction : SequenceAction, ActionCompletionDelegate {
+    class PickFocusAction : SequenceAction {
         let enableMotorAction: DeviceAction
         let moveMotorAction: DeviceAction
         let moveMotorBackAction: DeviceAction
@@ -43,7 +43,7 @@ Here is a sample dynamic `SequenceAction` that checks how in-focus the current i
             super.init([edgeDetectAction1, enableMotorAction, moveMotorAction, edgeDetectAction2])
         }
 
-        func onActionCompleted(action: AbstractAction) {   // Required by ActionCompletionDelegate
+        override func onActionCompleted(action: AbstractAction) {
             if action == edgeDetectAction2 {  // Responsive behavior when edgeDetectAction2 finishes
                 if edgeDetectAction1.score > edgeDetectAction2 {
                     self.addOneTimeAction(moveMotorBackAction)
