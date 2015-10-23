@@ -1,6 +1,7 @@
 To run repeating sequences of actions and pauses, use `ActionCycler`. This is recommended for creating timelapses.
 
 Example:
+
     let queue = ActionQueue()
     queue.beginActions()   // Tell the queue to start executing any actions it gets
     
