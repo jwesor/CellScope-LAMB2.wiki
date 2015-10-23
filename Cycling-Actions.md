@@ -10,7 +10,6 @@ Example:
     cycler.addActions([ActionFour(), ActionFive()], delay: 5)
     cycler.setPostCycleDelayDuration(30)
     
-     
     cycler.runCycles(10)  // Do this whenever we want to start doing things
 
 This creates a cycle that proceeds as follows: 10 seconds pause, SomeAction, 15 seconds pause, AnotherAction, 5 seconds pause, ActionFour, ActionFive, 30 seconds pause. The cycle is then run for 10 iterations.
