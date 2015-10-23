@@ -2,8 +2,8 @@
 
 Here is the sample usage:
 
-    let grayscaleImgProc= IPGrayscale()
-    let edgeDetectImgProc = IPEdgeDetect()
+    let grayscaleImgProc= IPGrayscale() // ImageProcessor that converts image to grayscale
+    let edgeDetectImgProc = IPEdgeDetect() // ImageProcessor that runs edge detection
     let action = ImageProcessorAction([grayscaleImgProc, edgeDetectImgProc], standby: 1, camera: cameraSession)
     queue.addAction(action)
 
