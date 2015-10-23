@@ -3,12 +3,13 @@ Image capture is done with `IPImageCapture`. To use as an action, create an `Img
 
 The save method is determined by the `ImageFileWriter` used. Currently, two options exist: `PhotoAlbum` and `ImageDocumentSeriesWriter`.
 
+### PhotoAlbum
 `PhotoAlbum` will save the image to the iOS photo gallery.
 
-`let album = PhotoAlbum(name: "album_name_here")`
-`let captureImgAction = ImgCaptureAction(camera: camera, writer: album)`
+    let album = PhotoAlbum(name: "album_name_here")
+    let captureImgAction = ImgCaptureAction(camera: camera, writer: album)
 
-
+### ImageDocumentSeriesWriter
 `ImageDocumentSeriesWriter` saves the image into the app's documents directory, which can be accessed through iTunes.
 
 `let dir = DocumentDirectory("folder_name_here")`
