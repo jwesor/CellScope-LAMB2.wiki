@@ -5,3 +5,4 @@
     * [DeviceAction](https://github.com/jwesor/CellScope-LAMB2/wiki/DeviceAction)
 * [Image Processor Framework](https://github.com/jwesor/CellScope-LAMB2/wiki/Image-Processor-Framework)
 * [Connecting to a CellScope](https://github.com/jwesor/CellScope-LAMB2/wiki/Device-Connection)
+* [Capturing Images](https://github.com/jwesor/CellScope-LAMB2/wiki/Image-Capture)
