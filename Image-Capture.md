@@ -1,4 +1,3 @@
-# Image Capture
 Image capture is done with `IPImageCapture`.
 
 To use as an action, create an `ImgCaptureAction`. This requires a `CameraSession` and an `ImageFileWriter`. Whenever the `ImgCaptureAction` is executed, it will grab the next camera frame and save it as an image file.
